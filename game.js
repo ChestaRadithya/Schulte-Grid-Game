@@ -16,7 +16,7 @@ const btnMainLagi = document.getElementById("btn-main-lagi");
 const btnGantiLevel = document.getElementById("btn-ganti-level");
 const panelGantiLevel = document.getElementById("panel-ganti-level");
 const opsiLevelModalList = document.querySelectorAll(".opsi-level-modal");
-const tombolKeluarList = document.querySelectorAll(".tombol-keluar, .tombol-sekunder");
+const tombolKeluarList = document.querySelectorAll(".tombol-keluar, .tombol-sekunder:not(#btn-ganti-level)");
 
 
 // VALIDASI SESI LOGIN & DATA PEMAIN
