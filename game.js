@@ -1,39 +1,69 @@
+// REFERENSI ELEMEN DOM (Diselaraskan dengan ID pada game.html)
 const displayUsername = document.getElementById("display-username");
 const displayLevel = document.getElementById("display-level");
 const timerDisplay = document.getElementById("timer-display");
-const resultModal = document.getElementById("result-modal");
-const modalTitle = document.getElementById("modal-title");
-const modalStats = document.getElementById("modal-stats");
-const btnRestart = document.getElementById("btn-restart");
-const btnLogout = document.getElementById("btn-logout");
+const gridBoard = document.getElementById("grid-board");
+const targetDisplay = document.getElementById("target-number");
+const livesDisplay = document.getElementById("lives-display");
 
-const LABEL_LEVEL = {
-  easy: "Easy (3x3 • 25s)",
-  medium: "Medium (4x4 • 35s)",
-  hard: "Hard (5x5 • 45s)",
+// Elemen Modal Finish / Game Over
+const modalHasil = document.getElementById("modal-hasil");
+const badgeStatus = document.getElementById("badge-status");
+const judulHasil = document.getElementById("judul-hasil");
+const pesanHasil = document.getElementById("pesan-hasil");
+const skorAkhir = document.getElementById("skor-akhir");
+const btnMainLagi = document.getElementById("btn-main-lagi");
+const tombolKeluarList = document.querySelectorAll(".tombol-keluar, .tombol-sekunder");
+
+
+// VALIDASI SESI LOGIN & DATA PEMAIN
+const LEVEL_CONFIG = {
+  easy: { size: 3, maxNumber: 9, timeLimit: 25 },
+  medium: { size: 4, maxNumber: 16, timeLimit: 35 },
+  hard: { size: 5, maxNumber: 25, timeLimit: 45 }
 };
 
 const pemainAktif = sessionStorage.getItem("sg_username");
 const levelMentah = sessionStorage.getItem("sg_level");
-const levelAktif = LABEL_LEVEL[levelMentah] ? levelMentah : "easy";
+const levelAktif = LEVEL_CONFIG[levelMentah] ? levelMentah : "easy";
 
+// Kembalikan ke halaman login jika sesi username tidak ditemukan
 if (!pemainAktif) {
   window.location.href = "index.html";
 }
 
+// STATE PERMAINAN & FUNGSI HUD / TIMER
 let sisaWaktu = 25;
 let intervalTimer = null;
 let gameSedangBerjalan = false;
 
+let currentTarget = 1;
+let maxNumber = 9;
+let remainingLives = 3;
+let isGameActive = false;
+
+/**
+ * Memformat angka detik menjadi tampilan MM:SS (contoh: 25 -> "00:25")
+ * agar seragam dengan format waktu pada game.html.
+ */
+function formatWaktu(totalDetik) {
+  const menit = Math.floor(totalDetik / 60);
+  const detik = totalDetik % 60;
+  return `${String(menit).padStart(2, "0")}:${String(detik).padStart(2, "0")}`;
+}
+
+/**
+ * Memperbarui informasi Username, Level, dan Timer pada header HUD.
+ */
 function perbaruiTampilanHUD() {
   if (displayUsername) {
-    displayUsername.textContent = `Player: ${pemainAktif}`;
+    displayUsername.textContent = pemainAktif;
   }
   if (displayLevel) {
-    displayLevel.textContent = `Level: ${LABEL_LEVEL[levelAktif]}`;
+    displayLevel.textContent = levelAktif.toUpperCase();
   }
   if (timerDisplay) {
-    timerDisplay.textContent = `${sisaWaktu}s`;
+    timerDisplay.textContent = formatWaktu(sisaWaktu);
   }
 }
 
@@ -44,25 +74,29 @@ function hentikanTimer() {
   }
 }
 
+/**
+ * Menampilkan layar modal hasil akhir menggunakan class ".aktif"
+ * sesuai aturan tampilan pada style.css.
+ */
 function selesaikanGame(menang, catatanTambahan = "") {
   if (!gameSedangBerjalan) return;
   gameSedangBerjalan = false;
   isGameActive = false;
   hentikanTimer();
 
-  if (modalTitle) {
-    modalTitle.textContent = menang ? "FINISH! Target Tercapai" : "GAME OVER";
+  if (judulHasil) {
+    judulHasil.textContent = menang ? "FINISH!" : "GAME OVER";
   }
-
-  if (modalStats) {
-    const statusWaktu = menang
-      ? `Sisa waktu: ${sisaWaktu} detik`
-      : catatanTambahan || "Waktu habis sebelum semua angka selesai diklik.";
-    modalStats.textContent = `${pemainAktif} | ${LABEL_LEVEL[levelAktif]} — ${statusWaktu}`;
+  if (pesanHasil) {
+    pesanHasil.textContent = menang
+      ? `Hebat ${pemainAktif}, semua angka level ${levelAktif.toUpperCase()} selesai tepat waktu!`
+      : catatanTambahan || "Waktu habis sebelum semua angka selesai diurutkan.";
   }
-
-  if (resultModal) {
-    resultModal.classList.remove("hidden");
+  if (skorAkhir) {
+    skorAkhir.textContent = formatWaktu(sisaWaktu);
+  }
+  if (modalHasil) {
+    modalHasil.classList.add("aktif");
   }
 }
 
@@ -92,40 +126,7 @@ function mulaiTimer(durasiAwal) {
   }, 1000);
 }
 
-if (btnRestart) {
-  btnRestart.addEventListener("click", function () {
-    window.location.reload();
-  });
-}
-
-if (btnLogout) {
-  btnLogout.addEventListener("click", function () {
-    hentikanTimer();
-    sessionStorage.removeItem("sg_username");
-    sessionStorage.removeItem("sg_level");
-    window.location.href = "index.html";
-  });
-}
-
-// Konfigurasi Parameter per Level
-const LEVEL_CONFIG = {
-  easy: { size: 3, maxNumber: 9, timeLimit: 25 },
-  medium: { size: 4, maxNumber: 16, timeLimit: 35 },
-  hard: { size: 5, maxNumber: 25, timeLimit: 45 }
-};
-
-// State Permainan
-let currentTarget = 1;
-let maxNumber = 9;
-let remainingLives = 3;
-let isGameActive = false;
-
-// Ambil elemen DOM sesuai kontrak ID
-const gridBoard = document.getElementById("grid-board");
-const targetDisplay = document.getElementById("target-number");
-const livesDisplay = document.getElementById("lives-display");
-
-// Algoritma Pengacak Array (Fisher-Yates Shuffle)
+// LOGIKA PAPAN GRID, PENGACAKAN ANGKA, & NYAWA HATI
 function shuffleArray(array) {
   for (let i = array.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -134,7 +135,37 @@ function shuffleArray(array) {
   return array;
 }
 
-// Inisialisasi & Render Papan Grid
+/**
+ * Merender 3 ikon SVG hati menggunakan class ".ikon-hati" dan ".hilang"
+ * yang telah didefinisikan pada style.css.
+ */
+function updateLivesUI() {
+  if (!livesDisplay) return;
+  livesDisplay.innerHTML = "";
+
+  for (let i = 0; i < 3; i++) {
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.classList.add("ikon-hati");
+    if (i >= remainingLives) {
+      svg.classList.add("hilang");
+    }
+
+    const path = document.createElementNS(svgNS, "path");
+    path.setAttribute(
+      "d",
+      "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+    );
+    svg.appendChild(path);
+    livesDisplay.appendChild(svg);
+  }
+}
+
+/**
+ * Membangun kotak-kotak angka acak ke dalam #grid-board
+ * menggunakan class ".tombol-angka" sesuai style.css.
+ */
 function initGameplay(levelKey = "easy") {
   const config = LEVEL_CONFIG[levelKey] || LEVEL_CONFIG.easy;
 
@@ -146,75 +177,81 @@ function initGameplay(levelKey = "easy") {
   if (targetDisplay) targetDisplay.textContent = currentTarget;
   updateLivesUI();
 
-  // Buat daftar angka 1 sampai maxNumber lalu acak
   const numbers = Array.from({ length: maxNumber }, (_, index) => index + 1);
   const shuffledNumbers = shuffleArray(numbers);
 
-  // Atur jumlah kolom CSS Grid secara dinamis (3x3, 4x4, atau 5x5)
-  gridBoard.innerHTML = "";
-  gridBoard.style.gridTemplateColumns = `repeat(${config.size}, 1fr)`;
+  if (gridBoard) {
+    gridBoard.innerHTML = "";
+    gridBoard.style.gridTemplateColumns = `repeat(${config.size}, 1fr)`;
+    gridBoard.style.gridTemplateRows = `repeat(${config.size}, 1fr)`;
 
-  // Cetak tombol kotak angka ke dalam #grid-board
-  shuffledNumbers.forEach((num) => {
-    const cell = document.createElement("button");
-    cell.type = "button";
-    cell.className = "grid-cell";
-    cell.textContent = num;
+    shuffledNumbers.forEach((num) => {
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "tombol-angka";
+      cell.textContent = num;
 
-    cell.addEventListener("click", () => handleCellClick(cell, num));
-    gridBoard.appendChild(cell);
-  });
+      cell.addEventListener("click", () => handleCellClick(cell, num));
+      gridBoard.appendChild(cell);
+    });
+  }
 
-  // Kembalikan durasi waktu agar bisa dipakai oleh Timer Anggota 2
   return config.timeLimit;
 }
 
-// Logika Pengecekan Klik Kotak
 function handleCellClick(cell, clickedNumber) {
-  if (!isGameActive || cell.classList.contains("found")) return;
+  if (!isGameActive || cell.classList.contains("selesai")) return;
 
   if (clickedNumber === currentTarget) {
-    // KLIK BENAR
-    cell.classList.add("found");
+    // Klik Benar: gunakan class ".selesai" dari style.css
+    clearTimeout(cell.wrongTimeout);
+    cell.classList.remove("salah");
+    cell.classList.add("selesai");
     cell.disabled = true;
 
     if (currentTarget === maxNumber) {
-      // Semua angka ditemukan -> FINISH
       isGameActive = false;
-      if (typeof handleGameFinish === "function") {
-        handleGameFinish();
-      } else {
-        alert("FINISH! Semua angka berhasil ditemukan.");
-      }
+      handleGameFinish();
     } else {
       currentTarget++;
       if (targetDisplay) targetDisplay.textContent = currentTarget;
     }
   } else {
-    // KLIK SALAH
+    // Klik Salah: gunakan class ".salah" lalu kembalikan ke warna normal setelah 500ms
     remainingLives--;
     updateLivesUI();
 
-    // Reset & jalankan ulang animasi salah klik
-    cell.classList.remove("wrong");
+    clearTimeout(cell.wrongTimeout);
+    cell.classList.remove("salah");
     void cell.offsetWidth;
-    cell.classList.add("wrong");
+    cell.classList.add("salah");
+
+    cell.wrongTimeout = setTimeout(() => {
+      cell.classList.remove("salah");
+    }, 500);
 
     if (remainingLives <= 0) {
-      // Nyawa habis -> GAME OVER
       isGameActive = false;
-      if (typeof handleGameOver === "function") {
-        handleGameOver("Kesempatan habis (3x salah klik)!");
-      } else {
-        alert("GAME OVER! Kesempatan habis.");
-      }
+      handleGameOver("Kesempatan habis (3x salah klik)!");
     }
   }
 }
 
-// Update Tampilan Sisa Nyawa
-function updateLivesUI() {
-  if (livesDisplay) {
-    livesDisplay.textContent = "❤️".repeat(remainingLives) + "🖤".repeat(3 - remainingLives);
-  }
+// EVENT TOMBOL MODAL & INISIALISASI SAAT HALAMAN DIMUAT
+if (btnMainLagi) {
+  btnMainLagi.addEventListener("click", function () {
+    window.location.reload();
+  });
 }
+
+tombolKeluarList.forEach(function (tombol) {
+  tombol.addEventListener("click", function () {
+    hentikanTimer();
+    sessionStorage.removeItem("sg_username");
+    sessionStorage.removeItem("sg_level");
+  });
+});
+
+// Jalankan pembuatan papan grid dan mulai hitung mundur timer saat halaman dibuka
+const durasiPermainan = initGameplay(levelAktif);
+mulaiTimer(durasiPermainan);

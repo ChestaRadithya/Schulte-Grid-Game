@@ -43,6 +43,21 @@ body {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
+/* Bungkus username panjang ke baris baru tanpa menggeser elemen lain */
+#display-username {
+  max-width: 180px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  line-height: 1.2;
+}
+
+/* Cegah elemen tengah & kanan ikut tertekan atau menyusut */
+.pemisah,
+.kartu-target,
+.grup-kanan {
+  flex-shrink: 0;
+}
+
 .grup-info, .grup-kanan {
   display: flex;
   align-items: center;
@@ -94,7 +109,6 @@ body {
   display: flex;
   align-items: center;
   gap: 14px;
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.18);
 }
 
 .label-target {
@@ -247,15 +261,6 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 14px;
-}
-
-.badge-status {
-  background: rgba(56, 189, 248, 0.15);
-  color: #38bdf8;
-  font-size: 0.75rem;
-  letter-spacing: 2px;
-  padding: 4px 12px;
-  border-radius: 999px;
 }
 
 .kartu-hasil h2 {
