@@ -22,19 +22,27 @@ if (loginForm) {
     const username = usernameInput ? usernameInput.value.trim() : "";
     const password = passwordInput ? passwordInput.value.trim() : "";
 
-    //Mengambil radio button level yang aktif (:checked) sesuai struktur index.html
     const selectedLevelRadio = document.querySelector('input[name="level"]:checked');
     const level = selectedLevelRadio ? selectedLevelRadio.value : "easy";
 
-    // Mengecek apakah input user dan pass kosong
     if (!username || !password) {
+      alert("Username dan password wajib diisi!");
       tampilkanError("Username dan password wajib diisi.");
       return;
     }
-    
-    // Mengecek apakah panjang password sudah 8 karakter atau lebih
+
     if (password.length < 8) {
+      alert("Password minimal harus 8 karakter!");
       tampilkanError("Password minimal harus 8 karakter.");
+      return;
+    }
+
+    // Validasi password yang sudah ditentukan temanmu
+    if (password !== "wisnu ganteng") {
+      alert("Password salah! Silakan coba lagi.");
+      tampilkanError("Password salah!");
+      passwordInput.value = ""; // Kosongkan kolom password agar mudah diketik ulang
+      passwordInput.focus();
       return;
     }
 
