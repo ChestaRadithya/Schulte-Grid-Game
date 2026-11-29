@@ -282,6 +282,24 @@ tombolKeluarList.forEach(function (tombol) {
     sessionStorage.removeItem("sg_username");
     sessionStorage.removeItem("sg_level");
   });
+  // Jalankan pembuatan papan grid dan mulai hitung mundur timer saat halaman dibuka
+const durasiPermainan = initGameplay(levelAktif);
+mulaiTimer(durasiPermainan);
+
+// --- TEMPEL KODE BACKSOUND DI SINI ---
+const bgMusic = document.getElementById("bg-music");
+
+function mulaiBacksound() {
+  if (bgMusic && bgMusic.paused) {
+    bgMusic.volume = 0.4;
+    bgMusic.play().catch(() => {});
+  }
+}
+
+if (bgMusic) {
+  window.addEventListener("load", mulaiBacksound);
+  document.addEventListener("click", mulaiBacksound, { once: true });
+}
 });
 
 // Jalankan pembuatan papan grid dan mulai hitung mundur timer saat halaman dibuka
