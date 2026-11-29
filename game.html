@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Urutin Angka - Arena Fokus</title>
+  <link rel="stylesheet" href="style-v2.css">
+</head>
+<body>
+
+  <div class="wadah-utama">
+    <!-- Bar Informasi Atas -->
+    <header class="hud-atas">
+      <div class="grup-info">
+        <div class="item-stat">
+          <span class="label">PEMAIN</span>
+          <span id="display-nama" class="nilai">ADI</span>
+        </div>
+        <div class="pemisah"></div>
+        <div class="item-stat">
+          <span class="label">LEVEL</span>
+          <span id="display-level" class="nilai aksen">MEDIUM</span>
+        </div>
+      </div>
+
+      <!-- Indikator Angka Target -->
+      <div class="kartu-target">
+        <span class="label-target">CARI ANGKA</span>
+        <span id="target-angka" class="angka-utama">1</span>
+      </div>
+
+      <!-- Nyawa 3 Hati, Timer & Tombol Keluar -->
+      <div class="grup-kanan">
+        <div class="wadah-nyawa" id="wadah-nyawa" aria-label="Sisa Nyawa">
+          <!-- Hati 1 -->
+          <svg class="ikon-hati aktif" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <!-- Hati 2 -->
+          <svg class="ikon-hati aktif" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <!-- Hati 3 (Contoh class 'hilang' saat salah klik) -->
+          <svg class="ikon-hati aktif" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+
+        <div class="item-stat rata-kanan">
+          <span class="label">WAKTU</span>
+          <span id="timer" class="nilai timer">00:30</span>
+        </div>
+
+        <a href="index.html" class="tombol-keluar">KELUAR</a>
+      </div>
+    </header>
+
+    <!-- Arena Grid Utama -->
+    <main class="arena-grid">
+      <div id="grid-angka" class="kotak-angka">
+        <!-- Contoh tampilan tombol sebelum di-generate otomatis lewat JS -->
+        <button class="tombol-angka selesai">1</button>
+        <button class="tombol-angka">12</button>
+        <button class="tombol-angka">5</button>
+        <button class="tombol-angka salah">9</button>
+        <button class="tombol-angka">3</button>
+        <button class="tombol-angka">14</button>
+        <button class="tombol-angka">7</button>
+        <button class="tombol-angka">2</button>
+        <button class="tombol-angka">11</button>
+        <button class="tombol-angka">15</button>
+        <button class="tombol-angka">8</button>
+        <button class="tombol-angka">4</button>
+        <button class="tombol-angka">13</button>
+        <button class="tombol-angka">6</button>
+        <button class="tombol-angka">10</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Layar Finish / Game Over -->
+  <div id="modal-hasil" class="overlay-hasil">
+    <div class="kartu-hasil">
+      <span id="badge-status" class="badge-status">SELESAI</span>
+      <h2 id="judul-hasil">FINISH!</h2>
+      <p id="pesan-hasil">Semua angka berhasil diurutkan tepat waktu.</p>
+      <div class="box-waktu-akhir">
+        <span class="label">CATATAN WAKTU</span>
+        <strong id="skor-akhir">00:12</strong>
+      </div>
+      <div class="grup-aksi">
+        <button id="btn-main-lagi" class="tombol-utama">MAIN LAGI</button>
+        <a href="index.html" class="tombol-sekunder">GANTI AKUN</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
