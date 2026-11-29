@@ -29,6 +29,11 @@ if (loginForm) {
       return;
     }
 
+    if (password.length < 8) {
+      tampilkanError("Password minimal harus 8 karakter.");
+      return;
+    }
+
     sembunyikanError();
     sessionStorage.setItem("sg_username", username);
     sessionStorage.setItem("sg_level", level);
