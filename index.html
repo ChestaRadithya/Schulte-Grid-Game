@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Urutin Angka - Login</title>
+  <link rel="stylesheet" href="style-v2.css">
+</head>
+<body class="halaman-login">
+
+  <main class="kotak-login">
+    <h1 class="judul-game">URUTIN ANGKA</h1>
+
+    <form id="form-login" class="form-login" action="game-v2.html">
+      <div class="grup-input">
+        <label for="username">USERNAME</label>
+        <input type="text" id="username" name="username" placeholder="Username" autocomplete="off" required>
+      </div>
+
+      <div class="grup-input">
+        <label for="password">PASSWORD</label>
+        <input type="password" id="password" name="password" placeholder="Password" required>
+      </div>
+
+      <div class="grup-input">
+        <label>LEVEL</label>
+        <div class="pilihan-level">
+          <label class="opsi-level">
+            <input type="radio" name="level" value="easy" required>
+            <span>EASY</span>
+          </label>
+
+          <label class="opsi-level">
+            <input type="radio" name="level" value="medium" checked>
+            <span>MEDIUM</span>
+          </label>
+
+          <label class="opsi-level">
+            <input type="radio" name="level" value="hard">
+            <span>HARD</span>
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" class="tombol-mulai">MULAI</button>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
