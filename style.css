@@ -254,7 +254,8 @@ body {
   background: #111827;
   border: 2px solid #334155;
   border-radius: 20px;
-  width: 400px;
+  width: 460px;
+  max-width: 92vw;
   padding: 32px;
   text-align: center;
   display: flex;
@@ -290,11 +291,52 @@ body {
   color: #fbbf24;
 }
 
+
+/* Panel Pilihan Level di Dalam Modal */
+.panel-ganti-level {
+  width: 100%;
+  display: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: #090d16;
+  border: 2px solid #1f2937;
+  border-radius: 12px;
+  padding: 6px;
+}
+
+.panel-ganti-level.aktif {
+  display: grid;
+}
+
+.opsi-level-modal {
+  background: transparent;
+  color: #94a3b8;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 9px 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.opsi-level-modal:hover {
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+.opsi-level-modal.level-saat-ini {
+  background: #1e293b;
+  color: #38bdf8;
+  border-color: #38bdf8;
+}
+
 .grup-aksi {
   width: 100%;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
 
 .tombol-utama, .tombol-sekunder {

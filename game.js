@@ -13,6 +13,9 @@ const judulHasil = document.getElementById("judul-hasil");
 const pesanHasil = document.getElementById("pesan-hasil");
 const skorAkhir = document.getElementById("skor-akhir");
 const btnMainLagi = document.getElementById("btn-main-lagi");
+const btnGantiLevel = document.getElementById("btn-ganti-level");
+const panelGantiLevel = document.getElementById("panel-ganti-level");
+const opsiLevelModalList = document.querySelectorAll(".opsi-level-modal");
 const tombolKeluarList = document.querySelectorAll(".tombol-keluar, .tombol-sekunder");
 
 
@@ -33,6 +36,7 @@ if (!pemainAktif) {
 }
 
 // STATE PERMAINAN & FUNGSI HUD / TIMER
+let durasiTotal = 25;
 let sisaWaktu = 25;
 let intervalTimer = null;
 let gameSedangBerjalan = false;
@@ -93,7 +97,9 @@ function selesaikanGame(menang, catatanTambahan = "") {
       : catatanTambahan || "Waktu habis sebelum semua angka selesai diurutkan.";
   }
   if (skorAkhir) {
-    skorAkhir.textContent = formatWaktu(sisaWaktu);
+    // Hitung total waktu yang dihabiskan pemain (durasi awal dikurangi sisa waktu)
+    const waktuTerpakai = Math.max(0, durasiTotal - sisaWaktu);
+    skorAkhir.textContent = formatWaktu(waktuTerpakai);
   }
   if (modalHasil) {
     modalHasil.classList.add("aktif");
@@ -110,6 +116,7 @@ function handleGameOver(alasan) {
 
 function mulaiTimer(durasiAwal) {
   hentikanTimer();
+  durasiTotal = durasiAwal
   sisaWaktu = durasiAwal;
   gameSedangBerjalan = true;
   perbaruiTampilanHUD();
@@ -243,6 +250,31 @@ if (btnMainLagi) {
     window.location.reload();
   });
 }
+
+if (btnGantiLevel && panelGantiLevel) {
+  btnGantiLevel.addEventListener("click", function () {
+    panelGantiLevel.classList.toggle("aktif");
+
+    // Tandai level yang sedang aktif saat ini
+    opsiLevelModalList.forEach(function (tombolLevel) {
+      tombolLevel.classList.toggle(
+        "level-saat-ini",
+        tombolLevel.dataset.level === levelAktif
+      );
+    });
+  });
+}
+
+opsiLevelModalList.forEach(function (tombolLevel) {
+  tombolLevel.addEventListener("click", function () {
+    const levelBaru = tombolLevel.dataset.level;
+    if (!levelBaru) return;
+
+    // Simpan level baru tanpa menghapus sg_username, lalu mulai ulang game
+    sessionStorage.setItem("sg_level", levelBaru);
+    window.location.reload();
+  });
+});
 
 tombolKeluarList.forEach(function (tombol) {
   tombol.addEventListener("click", function () {

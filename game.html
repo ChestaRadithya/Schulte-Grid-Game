@@ -28,7 +28,7 @@
         <span id="target-number" class="angka-utama">1</span>
       </div>
 
-      <!-- Nyawa 3 Hati, Timer & Tombol Keluar -->
+      <!-- Jumlah Nyawa, Timer & Tombol Keluar -->
       <div class="grup-kanan">
         <div class="wadah-nyawa" id="lives-display" aria-label="Sisa Nyawa">
         </div>
@@ -51,15 +51,24 @@
   <!-- Layar Finish / Game Over -->
   <div id="modal-hasil" class="overlay-hasil">
     <div class="kartu-hasil">
-      <!--<span id="badge-status" class="badge-status">SELESAI</span>-->
+      <span id="badge-status" class="badge-status">SELESAI</span>
       <h2 id="judul-hasil">FINISH!</h2>
       <p id="pesan-hasil">Semua angka berhasil diurutkan tepat waktu.</p>
       <div class="box-waktu-akhir">
-        <span class="label">CATATAN WAKTU</span>
+        <span class="label">WAKTU PENYELESAIAN</span>
         <strong id="skor-akhir">00:12</strong>
       </div>
+    
+      <!-- Panel Pilih Level Baru (muncul saat tombol GANTI LEVEL diklik) -->
+      <div id="panel-ganti-level" class="panel-ganti-level">
+        <button type="button" class="opsi-level-modal" data-level="easy">EASY (3×3)</button>
+        <button type="button" class="opsi-level-modal" data-level="medium">MEDIUM (4×4)</button>
+        <button type="button" class="opsi-level-modal" data-level="hard">HARD (5x5)</button>
+      </div>
+    
       <div class="grup-aksi">
         <button id="btn-main-lagi" class="tombol-utama">MAIN LAGI</button>
+        <button id="btn-ganti-level" type="button" class="tombol-sekunder">GANTI LEVEL</button>
         <a href="index.html" class="tombol-sekunder">GANTI AKUN</a>
       </div>
     </div>
