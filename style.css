@@ -415,7 +415,8 @@ body {
   background: #111827;
   border: 2px solid #263042;
   border-radius: 20px;
-  width: 400px;
+  width: 480px;
+  max-width: 92vw;
   padding: 32px;
   text-align: center;
   display: flex;
@@ -465,17 +466,20 @@ body {
 .grup-aksi {
   width: 100%;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
 
 .tombol-utama,
 .tombol-sekunder {
-  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
   border-radius: 10px;
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   text-decoration: none;
   cursor: pointer;
   border: none;
