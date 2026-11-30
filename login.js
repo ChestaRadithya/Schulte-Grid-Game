@@ -51,13 +51,14 @@ if (loginForm) {
     }
 
     // Validasi password yang sudah ditentukan temanmu
-    if (password !== "wisnu ganteng") {
+/*   if (password !== "wisnu ganteng") {
       alert("Password salah! Silakan coba lagi.");
       tampilkanError("Password salah!");
       passwordInput.value = ""; // Kosongkan kolom password agar mudah diketik ulang
       passwordInput.focus();
       return;
     }
+*/
 
     sembunyikanError();
     sessionStorage.setItem("sg_username", username);
