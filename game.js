@@ -88,6 +88,13 @@ function selesaikanGame(menang, catatanTambahan = "") {
   isGameActive = false;
   hentikanTimer();
 
+  // Putar musik menang atau kalah sekaligus hentikan backsound
+  if (menang) {
+    putarSuaraMenang();
+  } else {
+    putarSuaraKalah();
+  }
+
   if (judulHasil) {
     judulHasil.textContent = menang ? "FINISH!" : "GAME OVER";
   }
@@ -116,7 +123,7 @@ function handleGameOver(alasan) {
 
 function mulaiTimer(durasiAwal) {
   hentikanTimer();
-  durasiTotal = durasiAwal
+  durasiTotal = durasiAwal;
   sisaWaktu = durasiAwal;
   gameSedangBerjalan = true;
   perbaruiTampilanHUD();
@@ -210,7 +217,7 @@ function handleCellClick(cell, clickedNumber) {
   if (!isGameActive || cell.classList.contains("selesai")) return;
 
   if (clickedNumber === currentTarget) {
-    // Klik Benar: gunakan class ".selesai" dari style.css
+    putarSuaraKlik(true); // Bunyi tap halus saat angka benar
     clearTimeout(cell.wrongTimeout);
     cell.classList.remove("salah");
     cell.classList.add("selesai");
@@ -224,7 +231,7 @@ function handleCellClick(cell, clickedNumber) {
       if (targetDisplay) targetDisplay.textContent = currentTarget;
     }
   } else {
-    // Klik Salah: gunakan class ".salah" lalu kembalikan ke warna normal setelah 500ms
+    putarSuaraKlik(false); // Bunyi rendah + getar tipis saat salah
     remainingLives--;
     updateLivesUI();
 
@@ -282,26 +289,100 @@ tombolKeluarList.forEach(function (tombol) {
     sessionStorage.removeItem("sg_username");
     sessionStorage.removeItem("sg_level");
   });
-  // Jalankan pembuatan papan grid dan mulai hitung mundur timer saat halaman dibuka
-const durasiPermainan = initGameplay(levelAktif);
-mulaiTimer(durasiPermainan);
-
-// --- TEMPEL KODE BACKSOUND DI SINI ---
-const bgMusic = document.getElementById("bg-music");
-
-function mulaiBacksound() {
-  if (bgMusic && bgMusic.paused) {
-    bgMusic.volume = 0.4;
-    bgMusic.play().catch(() => {});
-  }
-}
-
-if (bgMusic) {
-  window.addEventListener("load", mulaiBacksound);
-  document.addEventListener("click", mulaiBacksound, { once: true });
-}
 });
 
 // Jalankan pembuatan papan grid dan mulai hitung mundur timer saat halaman dibuka
 const durasiPermainan = initGameplay(levelAktif);
 mulaiTimer(durasiPermainan);
+
+// PENGATURAN AUDIO, EFEK KLIK, & TOMBOL MUTE
+const bgMusic = document.getElementById("bg-music");
+const sfxMenang = document.getElementById("sfx-menang");
+const sfxKalah = document.getElementById("sfx-kalah");
+const btnMute = document.getElementById("btn-mute");
+const ikonSuaraNyala = document.getElementById("ikon-suara-nyala");
+const ikonSuaraMati = document.getElementById("ikon-suara-mati");
+
+let isMuted = false;
+let audioCtx = null;
+
+function putarSuaraKlik(benar) {
+  if (!benar && navigator.vibrate) {
+    navigator.vibrate(40); // Getar halus 40ms kalau perangkat mendukung
+  }
+  if (isMuted) return;
+
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return;
+  if (!audioCtx) audioCtx = new AudioContextClass();
+
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  const sekarang = audioCtx.currentTime;
+  if (benar) {
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(520, sekarang);
+    osc.frequency.exponentialRampToValueAtTime(680, sekarang + 0.06);
+    gain.gain.setValueAtTime(0.12, sekarang);
+    gain.gain.exponentialRampToValueAtTime(0.001, sekarang + 0.06);
+    osc.start(sekarang);
+    osc.stop(sekarang + 0.06);
+  } else {
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(160, sekarang);
+    osc.frequency.exponentialRampToValueAtTime(100, sekarang + 0.12);
+    gain.gain.setValueAtTime(0.15, sekarang);
+    gain.gain.exponentialRampToValueAtTime(0.001, sekarang + 0.12);
+    osc.start(sekarang);
+    osc.stop(sekarang + 0.12);
+  }
+}
+
+function mulaiBacksound() {
+  if (!bgMusic || isMuted) return;
+  bgMusic.volume = 0.4;
+  bgMusic.play().then(() => {
+    document.removeEventListener("click", mulaiBacksound);
+  }).catch(() => {});
+}
+
+function putarSuaraMenang() {
+  if (bgMusic) bgMusic.pause();
+  if (sfxMenang && !isMuted) {
+    sfxMenang.currentTime = 0;
+    sfxMenang.volume = 0.6;
+    sfxMenang.play().catch(() => {});
+  }
+}
+
+function putarSuaraKalah() {
+  if (bgMusic) bgMusic.pause();
+  if (sfxKalah && !isMuted) {
+    sfxKalah.currentTime = 0;
+    sfxKalah.volume = 0.6;
+    sfxKalah.play().catch(() => {});
+  }
+}
+
+if (btnMute) {
+  btnMute.addEventListener("click", function () {
+    isMuted = !isMuted;
+    if (bgMusic) bgMusic.muted = isMuted;
+    if (sfxMenang) sfxMenang.muted = isMuted;
+    if (sfxKalah) sfxKalah.muted = isMuted;
+
+    btnMute.classList.toggle("aktif", isMuted);
+    if (ikonSuaraNyala) ikonSuaraNyala.classList.toggle("sembunyi", isMuted);
+    if (ikonSuaraMati) ikonSuaraMati.classList.toggle("sembunyi", !isMuted);
+
+    if (!isMuted && bgMusic && bgMusic.paused && gameSedangBerjalan) {
+      mulaiBacksound();
+    }
+  });
+}
+
+window.addEventListener("load", mulaiBacksound);
+document.addEventListener("click", mulaiBacksound);

@@ -2,6 +2,19 @@ const loginForm = document.getElementById("login-form");
 const usernameInput = document.getElementById("username-input");
 const passwordInput = document.getElementById("password-input");
 const errorMsg = document.getElementById("error-msg");
+const togglePassword = document.getElementById("toggle-password");
+const ikonMataBuka = document.getElementById("ikon-mata-buka");
+const ikonMataTutup = document.getElementById("ikon-mata-tutup");
+
+if (togglePassword && passwordInput) {
+  togglePassword.addEventListener("click", function () {
+    const tersembunyi = passwordInput.type === "password";
+    passwordInput.type = tersembunyi ? "text" : "password";
+
+    ikonMataBuka.classList.toggle("sembunyi", tersembunyi);
+    ikonMataTutup.classList.toggle("sembunyi", !tersembunyi);
+  });
+}
 
 function tampilkanError(pesan) {
   if (!errorMsg) return;
