@@ -95,13 +95,19 @@ function selesaikanGame(menang, catatanTambahan = "") {
     putarSuaraKalah();
   }
 
+  const lang = localStorage.getItem("sg_lang") || "id";
+  const dict = TRANSLATIONS[lang] || TRANSLATIONS.id;
+
   if (judulHasil) {
-    judulHasil.textContent = menang ? "FINISH!" : "GAME OVER";
+    judulHasil.textContent = menang ? dict.modal_finish : dict.modal_gameover;
+  }
+  if (badgeStatus) {
+    badgeStatus.textContent = menang ? dict.modal_finish : dict.modal_gameover;
   }
   if (pesanHasil) {
     pesanHasil.textContent = menang
-      ? `Hebat ${pemainAktif}, semua angka level ${levelAktif.toUpperCase()} selesai tepat waktu!`
-      : catatanTambahan || "Waktu habis sebelum semua angka selesai diurutkan.";
+      ? dict.success_msg(pemainAktif, levelAktif)
+      : catatanTambahan || dict.timeout_msg;
   }
   if (skorAkhir) {
     // Hitung total waktu yang dihabiskan pemain (durasi awal dikurangi sisa waktu)

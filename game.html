@@ -9,51 +9,51 @@
 
   <div class="wadah-utama">
     <!-- Bar Informasi Atas -->
-    <header class="hud-atas">
-      <div class="grup-info">
-        <div class="item-stat">
-          <span class="label">PEMAIN</span>
-          <span id="display-username" class="nilai"></span>
-        </div>
-        <div class="pemisah"></div>
-        <div class="item-stat">
-          <span class="label">LEVEL</span>
-          <span id="display-level" class="nilai aksen">MEDIUM</span>
-        </div>
-      </div>
-
-      <!-- Indikator Angka Target -->
-      <div class="kartu-target">
-        <span class="label-target">CARI ANGKA</span>
-        <span id="target-number" class="angka-utama">1</span>
-      </div>
-
-      <!-- Jumlah Nyawa, Timer & Tombol Keluar -->
-      <div class="grup-kanan">
-        <div class="wadah-nyawa" id="lives-display" aria-label="Sisa Nyawa">
+      <header class="hud-atas">
+        <div class="grup-info">
+          <div class="item-stat">
+            <span class="label" data-i18n="hud_player">PEMAIN</span>
+            <span id="display-username" class="nilai"></span>
+          </div>
+          <div class="pemisah"></div>
+          <div class="item-stat">
+            <span class="label" data-i18n="hud_level">LEVEL</span>
+            <span id="display-level" class="nilai aksen">MEDIUM</span>
+          </div>
         </div>
 
-        <div class="item-stat rata-kanan">
-          <span class="label">WAKTU</span>
-          <span id="timer-display" class="nilai timer"></span>
+        <!-- Indikator Angka Target -->
+        <div class="kartu-target">
+          <span class="label-target" data-i18n="hud_target">CARI ANGKA</span>
+          <span id="target-number" class="angka-utama">1</span>
         </div>
-    <button type="button" id="btn-mute" class="tombol-mute" aria-label="Atur suara" title="Mute / Unmute">
-      <!-- Ikon suara nyala -->
-      <svg id="ikon-suara-nyala" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-      </svg>
-      <!-- Ikon suara mati -->
-      <svg id="ikon-suara-mati" class="sembunyi" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <line x1="23" y1="9" x2="17" y2="15"></line>
-        <line x1="17" y1="9" x2="23" y2="15"></line>
-      </svg>
-    </button>
-        <a href="index.html" class="tombol-keluar">KELUAR</a>
-      </div>
-    </header>
+
+        <!-- Jumlah Nyawa, Timer & Tombol Keluar -->
+        <div class="grup-kanan">
+          <div class="wadah-nyawa" id="lives-display" aria-label="Sisa Nyawa">
+          </div>
+
+          <div class="item-stat rata-kanan">
+            <span class="label" data-i18n="hud_time">WAKTU</span>
+            <span id="timer-display" class="nilai timer"></span>
+          </div>
+      <button type="button" id="btn-mute" class="tombol-mute" aria-label="Atur suara" title="Mute / Unmute">
+        <!-- Ikon suara nyala -->
+        <svg id="ikon-suara-nyala" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <!-- Ikon suara mati -->
+        <svg id="ikon-suara-mati" class="sembunyi" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+          <a href="index.html" class="tombol-keluar" data-i18n="hud_exit">KELUAR</a>
+        </div>
+      </header>
 
     <!-- Arena Grid Utama -->
     <main class="arena-grid">
@@ -61,14 +61,14 @@
     </main>
   </div>
 
-  <!-- Layar Finish / Game Over -->
+    <!-- Layar Finish / Game Over -->
   <div id="modal-hasil" class="overlay-hasil">
     <div class="kartu-hasil">
-      <span id="badge-status" class="badge-status">SELESAI</span>
-      <h2 id="judul-hasil">FINISH!</h2>
+      <span id="badge-status" class="badge-status" data-i18n="modal_finish">SELESAI</span>
+      <h2 id="judul-hasil" data-i18n="modal_finish">FINISH!</h2>
       <p id="pesan-hasil">Semua angka berhasil diurutkan tepat waktu.</p>
       <div class="box-waktu-akhir">
-        <span class="label">WAKTU PENYELESAIAN</span>
+        <span class="label" data-i18n="modal_time_spent">WAKTU PENYELESAIAN</span>
         <strong id="skor-akhir">00:12</strong>
       </div>
     
@@ -80,9 +80,9 @@
       </div>
     
       <div class="grup-aksi">
-        <button id="btn-main-lagi" class="tombol-utama">MAIN LAGI</button>
-        <button id="btn-ganti-level" type="button" class="tombol-sekunder">GANTI LEVEL</button>
-        <a href="index.html" class="tombol-sekunder">GANTI AKUN</a>
+        <button id="btn-main-lagi" class="tombol-utama" data-i18n="btn_play_again">MAIN LAGI</button>
+        <button id="btn-ganti-level" type="button" class="tombol-sekunder" data-i18n="btn_change_level">GANTI LEVEL</button>
+        <a href="index.html" class="tombol-sekunder" data-i18n="btn_change_account">GANTI AKUN</a>
       </div>
     </div>
   </div>
@@ -90,7 +90,7 @@
 <audio id="bg-music" src="audio/backsound.mp3" loop></audio>
 <audio id="sfx-menang" src="audio/menang.mp3"></audio>
 <audio id="sfx-kalah" src="audio/kalah.mp3"></audio>
+<script src="settings.js"></script>
 <script src="game.js"></script>
-  <script src="game.js"></script>
 </body>
 </html>

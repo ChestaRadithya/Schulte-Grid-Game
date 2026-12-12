@@ -5,21 +5,38 @@
   <title>Schulte Grid - Login</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="halaman-login">
+
+  <div class="utility-cluster">
+    <button type="button" id="btn-settings" class="tombol-utilitas" aria-label="Settings" title="Pengaturan">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+    <a href="about.html" class="tombol-utilitas" aria-label="Tentang Game" title="Tentang Game">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+    </a>
+  </div>
 
   <main class="kotak-login">
     <h1 class="judul-game">SCHULTE GRID</h1>
 
     <form id="login-form" class="form-login" action="game.html">
       <div class="grup-input">
-        <label for="username-input">USERNAME</label>
-        <input type="text" id="username-input" name="username" placeholder="Username" autocomplete="off" required>
+        <label for="username-input" data-i18n="lbl_username">USERNAME</label>
+        <input type="text" id="username-input" name="username" placeholder="Username" data-i18n-placeholder="ph_username" autocomplete="off" required>
       </div>
 
       <div class="grup-input">
-        <label for="password-input">PASSWORD</label>
+        <label for="password-input" data-i18n="lbl_password">PASSWORD</label>
         <div class="wadah-password">
-          <input type="password" id="password-input" name="password" placeholder="Password" required>
+          <input type="password" id="password-input" name="password" placeholder="Password" data-i18n-placeholder="ph_password" required>
           <button type="button" id="toggle-password" class="tombol-mata" aria-label="Lihat password">
             <svg id="ikon-mata-buka" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -34,29 +51,70 @@
       </div>
 
       <div class="grup-input">
-        <label>LEVEL</label>
+        <label data-i18n="lbl_level">LEVEL</label>
         <div class="pilihan-level">
           <label class="opsi-level">
             <input type="radio" name="level" value="easy" required>
-            <span>EASY</span>
+            <span data-i18n="lvl_easy">EASY</span>
           </label>
 
           <label class="opsi-level">
             <input type="radio" name="level" value="medium" checked>
-            <span>MEDIUM</span>
+            <span data-i18n="lvl_medium">MEDIUM</span>
           </label>
 
           <label class="opsi-level">
             <input type="radio" name="level" value="hard">
-            <span>HARD</span>
+            <span data-i18n="lvl_hard">HARD</span>
           </label>
         </div>
       </div>
 
-      <button type="submit" class="tombol-mulai">MULAI</button>
+      <button type="submit" class="tombol-mulai" data-i18n="btn_start">MULAI</button>
     </form>
   </main>
 
+  <!-- Modal Settings -->
+  <div id="modal-settings" class="overlay-hasil">
+    <div class="kartu-hasil modal-settings-kartu">
+      <div class="header-modal-settings">
+        <h2 data-i18n="stg_title">PENGATURAN</h2>
+        <button type="button" id="btn-tutup-settings" class="tombol-tutup-modal" aria-label="Tutup">×</button>
+      </div>
+
+      <div class="grup-settings">
+        <label data-i18n="stg_language">BAHASA / LANGUAGE</label>
+        <div class="pilihan-level">
+          <label class="opsi-level">
+            <input type="radio" name="lang" value="id" checked>
+            <span>INDONESIA</span>
+          </label>
+          <label class="opsi-level">
+            <input type="radio" name="lang" value="en">
+            <span>ENGLISH</span>
+          </label>
+        </div>
+      </div>
+
+            <div class="grup-settings">
+        <label data-i18n="stg_theme">WARNA TEMA / ACCENT COLOR</label>
+        <div class="grid-warna">
+          <button type="button" class="swatch-warna swatch-cyan aktif" data-theme-choice="cyan" title="Cyan"></button>
+          <button type="button" class="swatch-warna swatch-emerald" data-theme-choice="emerald" title="Emerald"></button>
+          <button type="button" class="swatch-warna swatch-amber" data-theme-choice="amber" title="Amber"></button>
+          <button type="button" class="swatch-warna swatch-violet" data-theme-choice="violet" title="Violet"></button>
+        </div>
+        <div class="wadah-custom-color">
+          <input type="color" id="custom-color-picker" value="#38bdf8" title="Pilih Warna Kustom">
+          <input type="text" id="custom-color-text" placeholder="#38bdf8" spellcheck="false" autocomplete="off">
+        </div>
+      </div>
+
+      <button type="button" id="btn-simpan-settings" class="tombol-utama" data-i18n="stg_done">SELESAI</button>
+    </div>
+  </div>
+
+    <script src="settings.js"></script>
   <script src="login.js"></script>
 </body>
 </html>

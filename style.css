@@ -1,5 +1,33 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&family=Space+Grotesk:wght@600;700&display=swap');
 
+:root {
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-dark: #0284c7;
+  --accent-glow: rgba(56, 189, 248, 0.12);
+}
+
+[data-theme="emerald"] {
+  --accent: #10b981;
+  --accent-hover: #34d399;
+  --accent-dark: #059669;
+  --accent-glow: rgba(16, 185, 129, 0.12);
+}
+
+[data-theme="amber"] {
+  --accent: #fbbf24;
+  --accent-hover: #fcd34d;
+  --accent-dark: #d97706;
+  --accent-glow: rgba(251, 191, 36, 0.12);
+}
+
+[data-theme="violet"] {
+  --accent: #a78bfa;
+  --accent-hover: #c4b5fd;
+  --accent-dark: #7c3aed;
+  --accent-glow: rgba(167, 139, 250, 0.12);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -29,6 +57,124 @@ body {
 /* ================= HALAMAN LOGIN ================= */
 .halaman-login {
   padding: 20px;
+  position: relative;
+}
+
+.tombol-tentang {
+  background: #111827;
+  color: #94a3b8;
+  border: 2px solid #263042;
+  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #04060b;
+  transition: transform 0.08s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.08s ease;
+}
+
+.tombol-tentang:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tombol-tentang:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #04060b;
+}
+
+.utility-cluster {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.tombol-utilitas {
+  background: #111827;
+  color: #94a3b8;
+  border: 2px solid #263042;
+  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #04060b;
+  transition: transform 0.08s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.08s ease;
+}
+
+.tombol-utilitas:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tombol-utilitas:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #04060b;
+}
+
+.tombol-kembali-atas {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+  z-index: 10;
+}
+
+.kotak-tentang {
+  max-width: 640px;
+  padding: 32px;
+  background: #111827;
+  border: 2px solid #263042;
+  border-radius: 16px;
+  box-shadow: 0 12px 0 #04060b;
+}
+
+.konten-tentang {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.blok-info {
+  background: #090d16;
+  border: 2px solid #263042;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.blok-info h3 {
+  font-size: 0.95rem;
+  color: var(--accent);
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.blok-info p {
+  font-size: 0.88rem;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.blok-info strong {
+  color: #f8fafc;
+}
+
+.grup-aksi-tentang {
+  display: flex;
+  width: 100%;
 }
 
 .kotak-login {
@@ -85,7 +231,7 @@ body {
 
 .grup-input input[type="text"]:focus,
 .grup-input input[type="password"]:focus {
-  border-color: #38bdf8;
+  border-color: var(--accent);
 }
 
 .wadah-password {
@@ -112,7 +258,7 @@ body {
 }
 
 .tombol-mata:hover {
-  color: #38bdf8;
+  color: var(--accent);
 }
 
 .pilihan-level {
@@ -123,6 +269,10 @@ body {
   border: 2px solid #263042;
   border-radius: 10px;
   padding: 5px;
+}
+
+.opsi-level {
+  display: block;
 }
 
 .opsi-level input {
@@ -148,13 +298,13 @@ body {
 
 .opsi-level input:checked + span {
   background: #1e293b;
-  color: #38bdf8;
-  box-shadow: inset 0 0 0 1px #38bdf8;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 .tombol-mulai {
   margin-top: 6px;
-  background: #38bdf8;
+  background: var(--accent);
   color: #090d16;
   border: none;
   border-radius: 10px;
@@ -163,18 +313,18 @@ body {
   font-size: 0.98rem;
   font-weight: 700;
   letter-spacing: 1px;
-  box-shadow: 0 5px 0 #0284c7;
+  box-shadow: 0 5px 0 var(--accent-dark);
   cursor: pointer;
   transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
 }
 
 .tombol-mulai:hover {
-  background: #7dd3fc;
+  background: var(--accent-hover);
 }
 
 .tombol-mulai:active {
   transform: translateY(4px);
-  box-shadow: 0 1px 0 #0284c7;
+  box-shadow: 0 1px 0 var(--accent-dark);
 }
 
 /* ================= HALAMAN GAME ================= */
@@ -234,7 +384,7 @@ body {
 }
 
 .nilai.aksen {
-  color: #38bdf8;
+  color: var(--accent);
 }
 
 .nilai.timer {
@@ -244,7 +394,7 @@ body {
 
 .kartu-target {
   background: #090d16;
-  border: 2px solid #38bdf8;
+  border: 2px solid var(--accent);
   border-radius: 12px;
   padding: 6px 22px;
   display: flex;
@@ -302,8 +452,8 @@ body {
 }
 
 .tombol-mute:hover {
-  border-color: #38bdf8;
-  color: #38bdf8;
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .tombol-mute.aktif {
@@ -364,7 +514,7 @@ body {
 
 .tombol-angka:hover {
   background: #1e293b;
-  border-color: #38bdf8;
+  border-color: var(--accent);
 }
 
 .tombol-angka:active {
@@ -427,8 +577,8 @@ body {
 }
 
 .badge-status {
-  background: rgba(56, 189, 248, 0.12);
-  color: #38bdf8;
+  background: var(--accent-glow);
+  color: var(--accent);
   font-size: 0.75rem;
   letter-spacing: 2px;
   padding: 4px 12px;
@@ -486,7 +636,7 @@ body {
 }
 
 .tombol-utama {
-  background: #38bdf8;
+  background: var(--accent);
   color: #090d16;
 }
 
@@ -522,6 +672,137 @@ body {
 
 .opsi-level-modal.level-saat-ini,
 .opsi-level-modal:hover {
-  border-color: #38bdf8;
-  color: #38bdf8;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ================= MODAL SETTINGS ================= */
+.modal-settings-kartu {
+  width: 400px;
+  max-width: 92vw;
+  padding: 28px;
+  position: relative;
+  text-align: left;
+  align-items: stretch;
+}
+
+.header-modal-settings {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header-modal-settings h2 {
+  font-size: 1.4rem;
+  color: #f8fafc;
+}
+
+.tombol-tutup-modal {
+  background: #1e293b;
+  border: 2px solid #334155;
+  color: #94a3b8;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: 0.15s;
+}
+
+.tombol-tutup-modal:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.grup-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.grup-settings label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #94a3b8;
+}
+
+.grid-warna {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.swatch-warna {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  border: 2px solid #263042;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.15s ease;
+}
+
+.swatch-warna:hover {
+  transform: scale(1.05);
+}
+
+.swatch-warna.aktif {
+  outline: 2px solid #f8fafc;
+  outline-offset: 3px;
+  border-color: #f8fafc;
+}
+
+.swatch-cyan { background: #38bdf8; }
+.swatch-emerald { background: #10b981; }
+.swatch-amber { background: #fbbf24; }
+.swatch-violet { background: #a78bfa; }
+
+.wadah-custom-color {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  align-items: center;
+}
+
+#custom-color-picker {
+  -webkit-appearance: none;
+  border: 2px solid #263042;
+  width: 44px;
+  height: 42px;
+  border-radius: 10px;
+  background: #090d16;
+  cursor: pointer;
+  padding: 2px;
+}
+
+#custom-color-picker::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+#custom-color-picker::-webkit-color-swatch {
+  border: none;
+  border-radius: 8px;
+}
+
+#custom-color-text {
+  flex: 1;
+  background: #090d16;
+  border: 2px solid #263042;
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: #f8fafc;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+#custom-color-text:focus {
+  border-color: var(--accent);
 }
